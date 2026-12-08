@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>控制台 · WinTray Console</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="mark"></span>
+      <span>WinTray Console</span>
+    </div>
+    <div class="topbar-right">
+      <span class="badge" id="server-info">--</span>
+      <button class="ghost" id="logout">退出</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="card">
+      <div class="card-head">
+        <h2>音量</h2>
+        <span class="state" id="volume-state">--</span>
+      </div>
+      <div class="volume-readout"><span id="vol-big">--</span><em>%</em></div>
+      <div class="volume-row">
+        <button class="icon-btn" id="vol-down" title="降低 5%">-</button>
+        <div class="slider-wrap">
+          <input type="range" id="vol-range" min="0" max="100" step="1" value="50">
+          <div class="scale"><span>0</span><span>50</span><span>100</span></div>
+        </div>
+        <button class="icon-btn" id="vol-up" title="提高 5%">+</button>
+      </div>
+      <div class="actions">
+        <button class="btn" id="vol-mute">静音</button>
+        <button class="btn danger" id="vol-lock">锁定 0%</button>
+      </div>
+      <p class="note" id="vol-note"></p>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <h2>前台窗口</h2>
+        <span class="state" id="fg-state">--</span>
+      </div>
+      <div class="win-detail" id="fg-detail">
+        <p class="placeholder">等待数据</p>
+      </div>
+      <div class="actions">
+        <button class="btn danger" id="close-fg">关闭前台窗口</button>
+        <button class="btn" id="close-force">强制结束进程</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <h2>窗口栈</h2>
+        <span class="state" id="stack-state">--</span>
+      </div>
+      <div class="stack">
+        <div class="stack-item" id="stack-top">
+          <div class="stack-label">顶层（Z 序最前）</div>
+          <p class="placeholder">无</p>
+        </div>
+        <div class="stack-item" id="stack-bottom">
+          <div class="stack-label">底层（Z 序最后）</div>
+          <p class="placeholder">无</p>
+        </div>
+      </div>
+      <div class="actions">
+        <button class="btn danger" id="close-top">关闭顶层窗口</button>
+        <button class="btn danger" id="close-bottom">关闭底层窗口</button>
+      </div>
+    </section>
+
+    <section class="card wide">
+      <div class="card-head">
+        <h2>窗口列表</h2>
+        <span class="state" id="list-state">--</span>
+      </div>
+      <table class="win-table">
+        <thead>
+          <tr><th>标题</th><th>进程</th><th class="num">PID</th><th class="act"></th></tr>
+        </thead>
+        <tbody id="win-rows">
+          <tr><td colspan="4" class="placeholder">等待数据</td></tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+
+  <div class="toast" id="toast"></div>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
